@@ -12,7 +12,6 @@ import cn.jason31416.chatx.message.Message;
 import cn.jason31416.chatx.module.PatternModule;
 import cn.jason31416.chatx.util.PlaceholderUtil;
 import cn.jason31416.chatx.util.SimplePlayer;
-import net.kyori.adventure.chat.ChatType;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
@@ -114,10 +113,6 @@ public abstract class ServerWideChannelHandler implements ChannelHandler {
     }
 
     private void sendMessage(@Nonnull SimplePlayer receiver, @Nonnull Component message) {
-        if("GLOBAL".equalsIgnoreCase(getChannel().getType())){
-            receiver.getPlayer().sendMessage(message);
-            return;
-        }
-        receiver.getPlayer().sendMessage(message, ChatType.CHAT.bind(message));
+        receiver.getPlayer().sendMessage(message);
     }
 }

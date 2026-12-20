@@ -12,7 +12,6 @@ import cn.jason31416.chatx.util.MapTree;
 import cn.jason31416.chatx.util.SimplePlayer;
 import lombok.Getter;
 import lombok.SneakyThrows;
-import net.kyori.adventure.chat.ChatType;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 
@@ -61,7 +60,7 @@ public class RedisChannelHandler implements ChannelHandler {
         for(Player receiver : ChatX.getProxy().getAllPlayers()) {
             if(channel.getConfig(server).getReceivePermission() != null&&!receiver.hasPermission(channel.getConfig(server).getReceivePermission()))
                 continue;
-            receiver.sendMessage(component, ChatType.CHAT.bind(component));
+            receiver.sendMessage(component);
         }
         if(channel.getConfig(server).isLogToConsole())
             ChatX.getProxy().getConsoleCommandSource().sendMessage(component);
