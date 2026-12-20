@@ -26,8 +26,10 @@ repositories {
     maven ("https://repo.maven.apache.org/maven2/")
 }
 
+val velocityApi = "com.velocitypowered:velocity-api:4.2.0"
+
 dependencies {
-    implementation("com.github.retrooper:packetevents-velocity:2.13.0")
+    implementation("com.github.retrooper:packetevents-velocity:2.14.0")
     implementation("net.dv8tion:JDA:6.6.0") {
         exclude(module = "opus-java")
         exclude(module = "tink")
@@ -37,20 +39,20 @@ dependencies {
     implementation("com.zaxxer:HikariCP:7.0.2")
     implementation("org.xerial:sqlite-jdbc:3.53.1.0")
     implementation("com.mysql:mysql-connector-j:9.7.0")
-    compileOnly("com.velocitypowered:velocity-api:3.5.0-SNAPSHOT")
+    compileOnly(velocityApi)
     compileOnly("com.github.NEZNAMY:TAB-API:6.1.2")
     compileOnly("net.skinsrestorer:skinsrestorer-api:15.9.3")
     compileOnly("io.github.miniplaceholders:miniplaceholders-api:3.1.0")
     compileOnly("net.william278:papiproxybridge:1.8.4")
     compileOnly("it.unimi.dsi:fastutil:8.5.18")
     compileOnly(files("lib/floodgate-velocity.jar"))
-    annotationProcessor("com.velocitypowered:velocity-api:3.5.0-SNAPSHOT")
+    annotationProcessor(velocityApi)
 }
 
 group = "cn.jason31416"
 version = "1.4.6"
 description = "ChatXJT"
-java.sourceCompatibility = JavaVersion.VERSION_21
+java.toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 var baseName: String = "ChatX-Beta"
 
 tasks {
