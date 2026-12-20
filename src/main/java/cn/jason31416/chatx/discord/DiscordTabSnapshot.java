@@ -65,7 +65,8 @@ record DiscordTabSnapshot(
                     player.getPing(),
                     tab.prefix(), tab.name().isBlank() ? player.getUsername() : tab.name(),
                     tab.suffix(), tab.group(), tab.sortKey(), tab.world(),
-                    tab.originalPrefix(), tab.originalName(), tab.originalSuffix()
+                    tab.originalPrefix(), tab.originalName(), tab.originalSuffix(),
+                    tab.formattedName(), tab.exactFormat()
             ));
         }
         Comparator<Entry> names = Comparator.comparing(Entry::name, String.CASE_INSENSITIVE_ORDER)
@@ -137,7 +138,9 @@ record DiscordTabSnapshot(
             String world,
             String originalPrefix,
             String originalName,
-            String originalSuffix
+            String originalSuffix,
+            String formattedName,
+            boolean exactFormat
     ) {
         Map<String, String> placeholders(DiscordTabSnapshot snapshot) {
             Map<String, String> values = new java.util.HashMap<>(snapshot.placeholders());
