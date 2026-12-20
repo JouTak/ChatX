@@ -76,6 +76,8 @@ player-list-command:
     # Shown for LOCAL routes. The GLOBAL footer appears only when the list is truncated.
     footer: "&7{route_name}: показано {shown} из {count}"
     global-footer: "&7Показано {shown} из {count}"
+    # Used only without TAB or when TAB's final viewer-resolved format is unavailable.
+    # With use-tab enabled, ChatX renders TAB's final prefix + name + suffix text and colors.
     name-format: "{prefix}{display_name} {suffix}"
     local-name-format: "{prefix}{display_name}"
     ping-format: "{ping} ms"

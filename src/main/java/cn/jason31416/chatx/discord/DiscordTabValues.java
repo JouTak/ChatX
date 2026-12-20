@@ -9,7 +9,9 @@ record DiscordTabValues(
         String world,
         String originalPrefix,
         String originalName,
-        String originalSuffix
+        String originalSuffix,
+        String formattedName,
+        boolean exactFormat
 ) {
-    static final DiscordTabValues EMPTY = new DiscordTabValues("", "", "", "", "", "", "", "", "");
+    static final DiscordTabValues EMPTY = new DiscordTabValues("", "", "", "", "", "", "", "", "", "", false);
 }

@@ -73,8 +73,11 @@ final class DiscordTabImageRenderer {
         List<Row> rows = new ArrayList<>(snapshot.players().size());
         for(DiscordTabSnapshot.Entry entry : snapshot.players()){
             Map<String, String> placeholders = entry.placeholders(snapshot);
+            String renderedName = config.useTab() && entry.exactFormat()
+                    ? entry.formattedName()
+                    : DiscordTabSnapshot.apply(nameFormat, placeholders);
             rows.add(new Row(entry.uuid(), entry.ping(),
-                    DiscordTabSnapshot.apply(nameFormat, placeholders),
+                    renderedName,
                     config.showPing() ? DiscordTabSnapshot.apply(config.pingFormat(), placeholders) : ""));
         }
         BufferedImage probe = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);

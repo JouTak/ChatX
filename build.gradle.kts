@@ -50,7 +50,7 @@ dependencies {
 }
 
 group = "cn.jason31416"
-version = "1.4.6"
+version = "1.4.8"
 description = "ChatXJT"
 java.toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 var baseName: String = "ChatX-Beta"
